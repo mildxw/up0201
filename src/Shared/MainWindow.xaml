@@ -1,0 +1,147 @@
+<Window x:Class="PracticeShop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource {x:Type Window}}" WindowStartupLocation="CenterScreen" Width="1080" Height="760" MinWidth="820" MinHeight="610">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="6" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <Border Background="{DynamicResource SecondaryBrush}" />
+    <Border Grid.Row="1" Padding="28,15" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1">
+      <DockPanel LastChildFill="True">
+        <StackPanel x:Name="SessionPanel" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed">
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock x:Name="SessionName" FontWeight="Bold" TextAlignment="Right" />
+            <TextBlock x:Name="SessionRole" Foreground="{StaticResource MutedBrush}" FontSize="13" TextAlignment="Right" />
+          </StackPanel>
+          <Button Content="Выйти" Click="LogoutClick" Margin="0" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Image x:Name="Logo" Width="45" Height="45" Stretch="Uniform" Margin="0,0,12,0" />
+          <TextBlock x:Name="ShopName" VerticalAlignment="Center" FontSize="22" FontWeight="Bold" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Row="2" x:Name="LoginView" KeyboardNavigation.TabNavigation="Cycle">
+      <Border Width="420" VerticalAlignment="Center" HorizontalAlignment="Center"
+              BorderThickness="1" BorderBrush="{StaticResource LineBrush}" CornerRadius="12" Padding="30">
+        <StackPanel>
+          <TextBlock Text="Вход в систему" Style="{StaticResource Heading}" Margin="0,0,0,18" />
+          <Label Content="Логин" Padding="0,0,0,5" Target="{Binding ElementName=LoginInput}" />
+          <TextBox x:Name="LoginInput" Margin="0,0,0,12" MaxLength="254" />
+          <Label Content="Пароль" Padding="0,0,0,5" Target="{Binding ElementName=PasswordInput}" />
+          <PasswordBox x:Name="PasswordInput" MaxLength="120" Margin="0,0,0,18" />
+          <TextBlock x:Name="LoginError" Foreground="#A11922" Margin="0,0,0,10" Visibility="Collapsed" />
+          <Button Content="Войти" Style="{StaticResource ActionButton}" IsDefault="True" Click="LoginClick" Margin="0,0,0,8" />
+          <Button Content="Посмотреть товары как гость" Click="GuestClick" Margin="0" />
+        </StackPanel>
+      </Border>
+    </Grid>
+    <Grid Grid.Row="2" x:Name="ShopView" Margin="28,20,28,14" Visibility="Collapsed">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,14">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button x:Name="NavigateButton" Click="NavigateClick" />
+          <Button x:Name="AddButton" Click="AddClick" Style="{StaticResource ActionButton}" />
+          <Button x:Name="EditButton" Content="Изменить" Click="EditClick" />
+          <Button x:Name="DeleteButton" Content="Удалить" Click="DeleteClick" Margin="0" />
+        </StackPanel>
+        <TextBlock x:Name="PageHeading" Style="{StaticResource Heading}" VerticalAlignment="Center" />
+      </DockPanel>
+      <Grid x:Name="FilterPanel" Grid.Row="1" Margin="0,0,0,12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="220" />
+          <ColumnDefinition Width="220" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,10,0">
+          <Label Content="Поиск по каталогу" Padding="0,0,0,4" Target="{Binding ElementName=SearchInput}" />
+          <TextBox x:Name="SearchInput" TextChanged="CatalogChanged" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Margin="0,0,10,0">
+          <Label x:Name="FilterLabel" Padding="0,0,0,4" Target="{Binding ElementName=FilterInput}" />
+          <ComboBox x:Name="FilterInput" DisplayMemberPath="Name" SelectionChanged="CatalogChanged" />
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <Label Content="Сортировка" Padding="0,0,0,4" Target="{Binding ElementName=SortInput}" />
+          <ComboBox x:Name="SortInput" SelectionChanged="CatalogChanged" />
+        </StackPanel>
+      </Grid>
+      <ListBox x:Name="CardList" Grid.Row="2" SelectionChanged="CardSelectionChanged"
+               MouseDoubleClick="CardDoubleClick" VirtualizingPanel.IsVirtualizing="True">
+        <ListBox.Resources>
+          <DataTemplate x:Key="ProductCard">
+            <Border Background="{Binding Tint}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="8" Padding="10">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="132" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="100" />
+                </Grid.ColumnDefinitions>
+                <Border Background="White" CornerRadius="4" Margin="0,0,12,0" MinHeight="98">
+                  <Image Source="{Binding Photo}" Height="94" Stretch="Uniform" />
+                </Border>
+                <Border Grid.Column="1" Background="White" CornerRadius="4" Padding="12,8" Margin="0,0,10,0">
+                  <StackPanel>
+                    <TextBlock Text="{Binding Category}" FontSize="13" Foreground="{StaticResource MutedBrush}" />
+                    <TextBlock Text="{Binding Name}" FontSize="17" FontWeight="Bold" Margin="0,2,0,4" />
+                    <TextBlock Text="{Binding Description}" Margin="0,0,0,5" />
+                    <TextBlock Text="{Binding Manufacturer}" />
+                    <TextBlock Text="{Binding Supplier}" />
+                    <TextBlock Text="{Binding Sku}" />
+                    <TextBlock Text="{Binding Stock}" />
+                    <WrapPanel Margin="0,6,0,0">
+                      <TextBlock Text="Цена" Margin="0,0,8,0" />
+                      <TextBlock Text="{Binding OriginalPrice}" Visibility="{Binding OldPriceVisibility}"
+                                 Foreground="Red" TextDecorations="Strikethrough" Margin="0,0,8,0" />
+                      <TextBlock Text="{Binding FinalPrice}" Foreground="Black" FontWeight="Bold" />
+                    </WrapPanel>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Background="White" CornerRadius="4" Padding="3" VerticalAlignment="Stretch">
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Скидка" FontSize="13" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding Discount}" FontSize="19" FontWeight="Bold" HorizontalAlignment="Center" />
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </Border>
+          </DataTemplate>
+          <DataTemplate x:Key="OrderCard">
+            <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="8" Padding="12">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="155" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,12,0">
+                  <TextBlock Text="{Binding Number}" FontSize="17" FontWeight="Bold" />
+                  <TextBlock Text="{Binding Articles}" Margin="0,4,0,0" />
+                  <TextBlock Text="{Binding Status}" />
+                  <TextBlock Text="{Binding PickupPoint}" />
+                  <TextBlock Text="{Binding OrderDate}" />
+                </StackPanel>
+                <Border Grid.Column="1" Background="#F4F3F5" CornerRadius="5" Padding="8">
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Дата выдачи" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding PickupDate}" FontWeight="Bold" HorizontalAlignment="Center" />
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ListBox.Resources>
+      </ListBox>
+      <TextBlock x:Name="EmptyList" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center"
+                 FontSize="20" Foreground="{StaticResource MutedBrush}" IsHitTestVisible="False" />
+      <TextBlock x:Name="StatusLine" Grid.Row="3" Foreground="{StaticResource MutedBrush}" Margin="0,7,0,0" />
+    </Grid>
+  </Grid>
+</Window>

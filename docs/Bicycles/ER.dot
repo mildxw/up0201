@@ -1,0 +1,27 @@
+digraph ER {
+graph [rankdir=LR, dpi=160, bgcolor=white, nodesep=.24, ranksep=.55, pad=.2, labelloc=t, fontsize=18, fontname="DejaVu Sans"];
+label="ER-диаграмма · Продажа велосипедов";
+node [shape=record, style=filled, fillcolor="#F7F7FB", height=.1, fontname="DejaVu Sans", fontsize=10, color="#5E6479", margin=".10,.05"];
+edge [color="#656A7F", fontname="DejaVu Sans", fontsize=9, dir=both, arrowtail=tee, arrowhead=crow, arrowsize=.72];
+roles [label="{{roles|<id> PK id\l|<name> name\l}}", color="#4B0082"];
+users [label="{{users|<id> PK id\l|<role_id> FK role_id\l|<full_name> full_name\l|<login> login\l|<password_salt> password_salt\l|<password_hash> password_hash\l}}", color="#4B0082"];
+categories [label="{{categories|<id> PK id\l|<name> name\l}}", color="#4B0082"];
+manufacturers [label="{{manufacturers|<id> PK id\l|<name> name\l}}", color="#4B0082"];
+suppliers [label="{{suppliers|<id> PK id\l|<name> name\l}}", color="#4B0082"];
+units [label="{{units|<id> PK id\l|<name> name\l}}", color="#4B0082"];
+products [label="{{products|<id> PK id\l|<sku> sku\l|<name> name\l|<unit_id> FK unit_id\l|<price_minor> price_minor\l|<supplier_id> FK supplier_id\l|<manufacturer_id> FK manufacturer_id\l|<category_id> FK category_id\l|<discount_bp> discount_bp\l|<stock> stock\l|<description> description\l|<image_path> image_path\l}}", color="#4B0082"];
+pickup_points [label="{{pickup_points|<id> PK id\l|<address> address\l}}", color="#4B0082"];
+order_statuses [label="{{order_statuses|<id> PK id\l|<name> name\l}}", color="#4B0082"];
+orders [label="{{orders|<id> PK id\l|<order_date> order_date\l|<pickup_date> pickup_date\l|<pickup_id> FK pickup_id\l|<customer_id> FK customer_id\l|<pickup_code> pickup_code\l|<status_id> FK status_id\l}}", color="#4B0082"];
+order_items [label="{{order_items|<order_id> PK, FK order_id\l|<product_id> PK, FK product_id\l|<quantity> quantity\l}}", color="#4B0082"];
+roles:id:e -> users:role_id:w [taillabel="1", headlabel="0..*"];
+users:id:e -> orders:customer_id:w [taillabel="0..1", headlabel="0..*"];
+products:id:e -> order_items:product_id:w [taillabel="1", headlabel="0..*"];
+categories:id:e -> products:category_id:w [taillabel="1", headlabel="0..*"];
+manufacturers:id:e -> products:manufacturer_id:w [taillabel="1", headlabel="0..*"];
+suppliers:id:e -> products:supplier_id:w [taillabel="1", headlabel="0..*"];
+units:id:e -> products:unit_id:w [taillabel="1", headlabel="0..*"];
+pickup_points:id:e -> orders:pickup_id:w [taillabel="1", headlabel="0..*"];
+order_statuses:id:e -> orders:status_id:w [taillabel="1", headlabel="0..*"];
+orders:id:e -> order_items:order_id:w [taillabel="1", headlabel="0..*"];
+}

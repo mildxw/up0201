@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ApplicationIcon>../../images/Bicycles/icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/*.cs" Link="%(Filename)%(Extension)" />
+    <ApplicationDefinition Include="../Shared/App.xaml" Link="App.xaml" />
+    <Page Include="../Shared/MainWindow.xaml" Link="MainWindow.xaml" />
+    <Page Include="../Shared/ShopStyles.xaml" Link="ShopStyles.xaml" />
+    <Content Include="../../images/Bicycles/**/*" Link="Assets/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../db/Bicycles/initial.db" Link="Seed/initial.db"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
